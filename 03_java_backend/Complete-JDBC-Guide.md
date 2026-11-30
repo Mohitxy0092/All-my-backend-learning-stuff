@@ -121,31 +121,7 @@ JDBC is best understood in terms of its **core runtime components** and **ecosys
 
 The JDBC architecture is strictly **layered**, decoupling the Java application from vendor-specific database protocols:
 
-```text
-  +-----------------------------------+
-  |         Java Application          |  (Standalone, Servlet, Spring, etc.)
-  +-----------------------------------+
-                    |
-                    v
-  +-----------------------------------+
-  |             JDBC API              |  (java.sql.*, javax.sql.*)
-  +-----------------------------------+
-                    |
-                    v
-  +-----------------------------------+
-  |     DriverManager / DataSource    |  (Selects & manages the driver / pool)
-  +-----------------------------------+
-                    |
-                    v
-  +-----------------------------------+
-  |            JDBC Driver            |  (Vendor JAR: MySQL, Oracle, PostgreSQL)
-  +-----------------------------------+
-                    |
-                    v
-  +-----------------------------------+
-  |       Data Source (Database)      |  (RDBMS / Cloud DB)
-  +-----------------------------------+
-```
+[![JDBC architecture](https://i.postimg.cc/BQBN8fRP/jdbcarch1.png)](https://postimg.cc/PPN1c9Xd)
 
 ### Layer Responsibilities
 
@@ -168,9 +144,7 @@ Depending on deployment topology, JDBC supports two architectural models:
 
 The Java application communicates directly with the database through a JDBC driver.
 
-```text
-[Java Client Application] ---> [JDBC Driver] ---> [Database Server]
-```
+[![2tier.png](https://i.postimg.cc/gkH4wb1c/2tier.png)](https://postimg.cc/HVjbKRpF)
 
 - **How it works:** The client sends SQL statements directly to the database server (which may reside on the same machine or across a network), and the database returns results directly to the client.
 - **Use case:** Desktop tools, local utilities, CLI scripts, small internal applications.
@@ -180,9 +154,7 @@ The Java application communicates directly with the database through a JDBC driv
 
 A **middle tier** (application server / backend service) sits between the user-facing client and the database.
 
-```text
-[Client / Browser / UI] ---> [Application Server (Middle Tier)] ---> [JDBC Driver] ---> [Database Server]
-```
+[![3tier.png](https://i.postimg.cc/X7kxZ6tp/3tier.png)](https://postimg.cc/RNqw8ySB)
 
 - **How it works:** The client sends high-level requests (e.g., HTTP/REST) to the middle tier. The middle tier enforces authentication, business rules, and connection pooling, executes SQL via JDBC, processes the `ResultSet`, and returns formatted responses to the client.
 - **Benefits:**
@@ -304,15 +276,7 @@ Every standard JDBC workflow follows these seven steps:
 
 ### Anatomy of a JDBC URL
 
-```text
-jdbc:mysql://localhost:3306/jdbclearning
- |     |        |       |        |
- |     |        |       |        +-- Database (schema) name
- |     |        |       +----------- Port number (MySQL default: 3306)
- |     |        +------------------- Hostname or IP address
- |     +---------------------------- Sub-protocol (database vendor)
- +---------------------------------- Main protocol (always "jdbc")
-```
+[![urlanatomy.png](https://i.postimg.cc/65fz7xF2/urlanatomy.png)](https://postimg.cc/dLDGXpsw)
 
 Optional query parameters can be appended to the URL (e.g., `?useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true`).
 
