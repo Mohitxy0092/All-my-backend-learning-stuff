@@ -121,7 +121,7 @@ JDBC is best understood in terms of its **core runtime components** and **ecosys
 
 The JDBC architecture is strictly **layered**, decoupling the Java application from vendor-specific database protocols:
 
-[![JDBC architecture](https://i.postimg.cc/BQBN8fRP/jdbcarch1.png)](https://postimg.cc/PPN1c9Xd)
+[![JDBC architecture](/statics/jdbcarch1.png)](/statics/jdbcarch1.png)
 
 ### Layer Responsibilities
 
@@ -144,7 +144,7 @@ Depending on deployment topology, JDBC supports two architectural models:
 
 The Java application communicates directly with the database through a JDBC driver.
 
-[![2tier.png](https://i.postimg.cc/gkH4wb1c/2tier.png)](https://postimg.cc/HVjbKRpF)
+[![2tier](/statics/2tier.png)](/statics/2tier.png)
 
 - **How it works:** The client sends SQL statements directly to the database server (which may reside on the same machine or across a network), and the database returns results directly to the client.
 - **Use case:** Desktop tools, local utilities, CLI scripts, small internal applications.
@@ -154,7 +154,7 @@ The Java application communicates directly with the database through a JDBC driv
 
 A **middle tier** (application server / backend service) sits between the user-facing client and the database.
 
-[![3tier.png](https://i.postimg.cc/X7kxZ6tp/3tier.png)](https://postimg.cc/RNqw8ySB)
+[![3tier](/statics//3tier.png)](/statics/3tier.png)
 
 - **How it works:** The client sends high-level requests (e.g., HTTP/REST) to the middle tier. The middle tier enforces authentication, business rules, and connection pooling, executes SQL via JDBC, processes the `ResultSet`, and returns formatted responses to the client.
 - **Benefits:**
@@ -276,7 +276,7 @@ Every standard JDBC workflow follows these seven steps:
 
 ### Anatomy of a JDBC URL
 
-[![urlanatomy.png](https://i.postimg.cc/65fz7xF2/urlanatomy.png)](https://postimg.cc/dLDGXpsw)
+![urlanatomy](/statics/urlanatomy.png) 
 
 Optional query parameters can be appended to the URL (e.g., `?useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true`).
 
